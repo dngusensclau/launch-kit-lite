@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-accent-text: var(--accent-text);
+  --color-band: var(--band);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- theme helpers ---------- */
+.hero-gradient {
+  background: linear-gradient(180deg, var(--g0) 0%, var(--g1) 33%, var(--g2) 67%, var(--g3) 100%);
+}
+.text-gradient {
+  background: linear-gradient(100deg, var(--text-grad-a), var(--text-grad-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Text on the glass card uses its own contrast-checked colors (see glass-* tokens in themes.ts). */
+.glass {
+  --foreground: var(--glass-foreground);
+  --muted-foreground: var(--glass-muted);
+  color: var(--glass-foreground);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+.gradient-border {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, var(--g0), var(--g1), var(--g2), var(--g3)) border-box;
+}
+
+/* ---------- coded textures ---------- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--g0) 0%, var(--g1) 33%, var(--g2) 67%, var(--g3) 100%);
+  transition: background 0.6s;
+}
+.tx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.swirl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  filter: blur(48px);
+  will-change: rotate;
+}
+.s1 { background: conic-gradient(from 0deg, var(--g1), var(--g2), var(--g3), var(--g0), var(--g1)); opacity: 0.55; }
+.s2 { background: conic-gradient(from 180deg, transparent, var(--g3), transparent, var(--g1), transparent); opacity: 0.45; mix-blend-mode: screen; }
+
+.tx-waves { top: auto; bottom: 0; height: 60%; }
+.wave { animation: wave 20s linear infinite; }
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 140%;
+  height: 70%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--g3), color-mix(in srgb, var(--g2) 60%, transparent) 45%, transparent);
+  opacity: 0.85;
+}
+.tx-horizon .line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--g3) 30%, #fff 50%, var(--g3) 70%, transparent);
+  box-shadow: 0 0 24px 4px var(--g2);
+}
+.tx-horizon .grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 64%;
+  bottom: -40%;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--g3) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--g3) 45%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(400px) rotateX(62deg);
+  transform-origin: top;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.noise {
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .s1 { animation: spin 40s linear infinite; }
+  .s2 { animation: spin 55s linear infinite reverse; }
+  .tx-horizon .grid { animation: grid 3s linear infinite; }
+  .sun { animation: pulse 8s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave { animation: none; }
+}
+
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes wave { to { transform: translateX(-1440px); } }
+@keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes grid { to { background-position: 0 64px; } }
